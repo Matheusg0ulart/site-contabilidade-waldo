@@ -5,6 +5,7 @@ import './Navbar.css';
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('inicio');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -12,6 +13,22 @@ export default function Navbar() {
         setIsScrolled(true);
       } else {
         setIsScrolled(false);
+      }
+
+      // ScrollSpy logic
+      const sections = ['inicio', 'diferenciais', 'servicos', 'simulador', 'sobre', 'depoimentos', 'faq', 'contato'];
+      const scrollPosition = window.scrollY + 200;
+
+      for (const sectionId of sections) {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            setActiveSection(sectionId);
+            break;
+          }
+        }
       }
     };
 
@@ -39,12 +56,12 @@ export default function Navbar() {
 
         {/* Desktop Nav Links - Clean & Organized */}
         <nav className="nav-menu-desktop">
-          <a href="#inicio" className="nav-link">Início</a>
-          <a href="#diferenciais" className="nav-link">Pontos Fortes</a>
-          <a href="#servicos" className="nav-link">Serviços</a>
-          <a href="#simulador" className="nav-link nav-highlight">Simulador</a>
-          <a href="#sobre" className="nav-link">Sobre</a>
-          <a href="#contato" className="nav-link">Contato</a>
+          <a href="#inicio" className={`nav-link ${activeSection === 'inicio' ? 'active' : ''}`}>Início</a>
+          <a href="#diferenciais" className={`nav-link ${activeSection === 'diferenciais' ? 'active' : ''}`}>Pontos Fortes</a>
+          <a href="#servicos" className={`nav-link ${activeSection === 'servicos' ? 'active' : ''}`}>Serviços</a>
+          <a href="#simulador" className={`nav-link nav-highlight ${activeSection === 'simulador' ? 'active' : ''}`}>Simulador</a>
+          <a href="#sobre" className={`nav-link ${activeSection === 'sobre' ? 'active' : ''}`}>Sobre</a>
+          <a href="#contato" className={`nav-link ${activeSection === 'contato' ? 'active' : ''}`}>Contato</a>
         </nav>
 
         {/* Action Button */}
@@ -85,14 +102,14 @@ export default function Navbar() {
           </div>
 
           <nav className="drawer-nav">
-            <a href="#inicio" onClick={closeMenu}>Início <ChevronRight size={16} /></a>
-            <a href="#diferenciais" onClick={closeMenu}>Pontos Fortes <ChevronRight size={16} /></a>
-            <a href="#servicos" onClick={closeMenu}>Serviços Contábeis <ChevronRight size={16} /></a>
-            <a href="#simulador" onClick={closeMenu}>Simulador de Orçamento <ChevronRight size={16} /></a>
-            <a href="#sobre" onClick={closeMenu}>Sobre o Escritório <ChevronRight size={16} /></a>
-            <a href="#depoimentos" onClick={closeMenu}>Depoimentos <ChevronRight size={16} /></a>
-            <a href="#faq" onClick={closeMenu}>Dúvidas Frequentes <ChevronRight size={16} /></a>
-            <a href="#contato" onClick={closeMenu}>Falar com Contador <ChevronRight size={16} /></a>
+            <a href="#inicio" className={activeSection === 'inicio' ? 'active' : ''} onClick={closeMenu}>Início <ChevronRight size={16} /></a>
+            <a href="#diferenciais" className={activeSection === 'diferenciais' ? 'active' : ''} onClick={closeMenu}>Pontos Fortes <ChevronRight size={16} /></a>
+            <a href="#servicos" className={activeSection === 'servicos' ? 'active' : ''} onClick={closeMenu}>Serviços Contábeis <ChevronRight size={16} /></a>
+            <a href="#simulador" className={activeSection === 'simulador' ? 'active' : ''} onClick={closeMenu}>Simulador de Orçamento <ChevronRight size={16} /></a>
+            <a href="#sobre" className={activeSection === 'sobre' ? 'active' : ''} onClick={closeMenu}>Sobre o Escritório <ChevronRight size={16} /></a>
+            <a href="#depoimentos" className={activeSection === 'depoimentos' ? 'active' : ''} onClick={closeMenu}>Depoimentos <ChevronRight size={16} /></a>
+            <a href="#faq" className={activeSection === 'faq' ? 'active' : ''} onClick={closeMenu}>Dúvidas Frequentes <ChevronRight size={16} /></a>
+            <a href="#contato" className={activeSection === 'contato' ? 'active' : ''} onClick={closeMenu}>Falar com Contador <ChevronRight size={16} /></a>
           </nav>
 
           <div className="drawer-footer">
@@ -111,3 +128,4 @@ export default function Navbar() {
     </header>
   );
 }
+

@@ -231,12 +231,23 @@
   top: 20px;
   left: -20px;
   border-left: 3px solid var(--primary);
+  animation: float-slow 4s ease-in-out infinite;
 }
 
 .badge-bottom {
   bottom: 20px;
   right: -20px;
   border-left: 3px solid var(--whatsapp);
+  animation: float-slow 4s ease-in-out infinite 2s;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 .badge-icon-gold {
@@ -257,3 +268,4 @@
     bottom: 10px;
   }
 }
+

@@ -85,8 +85,15 @@
   position: relative;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.active {
   color: #FFFFFF;
+}
+
+.nav-link.active::after {
+  width: 80%;
+  background: var(--primary-hover);
+  box-shadow: 0 0 8px var(--primary-hover);
 }
 
 .nav-link.nav-highlight {
@@ -223,9 +230,10 @@
   transition: all var(--transition-fast);
 }
 
-.drawer-nav a:hover {
-  background: rgba(217, 119, 6, 0.1);
-  color: var(--primary);
+.drawer-nav a:hover,
+.drawer-nav a.active {
+  background: rgba(217, 119, 6, 0.15);
+  color: var(--primary-hover);
   border-color: var(--border-highlight);
 }
 

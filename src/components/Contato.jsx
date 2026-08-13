@@ -13,6 +13,7 @@ export default function Contato() {
 
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -121,14 +122,18 @@ export default function Contato() {
                   </div>
                 </a>
 
-                <a href="mailto:waldoferreira@gmail.com" className="contact-method-item">
+                <div className="contact-method-item email-copy-item" onClick={() => {
+                  navigator.clipboard.writeText('waldoferreira@gmail.com');
+                  setCopiedEmail(true);
+                  setTimeout(() => setCopiedEmail(false), 2500);
+                }}>
                   <div className="method-icon icon-mail"><Mail size={22} /></div>
                   <div>
-                    <span className="method-label">E-mail Direto do Contador</span>
-                    <strong className="method-value">waldoferreira@gmail.com</strong>
+                    <span className="method-label">E-mail Direto do Contador (Clique p/ copiar)</span>
+                    <strong className="method-value">waldoferreira@gmail.com {copiedEmail ? '✓ (Copiado!)' : ''}</strong>
                     <span className="method-sub">Recebe suas dúvidas e solicitações</span>
                   </div>
-                </a>
+                </div>
 
                 <div className="contact-method-item static-item">
                   <div className="method-icon icon-pin"><MapPin size={22} /></div>

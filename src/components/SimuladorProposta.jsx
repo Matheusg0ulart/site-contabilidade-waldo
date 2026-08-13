@@ -182,6 +182,38 @@ export default function SimuladorProposta() {
               />
             </div>
 
+            {/* Dynamic Recommendation Preview Card */}
+            <div className="simulador-preview-box">
+              <div className="preview-header">
+                <Sparkles size={18} className="preview-sparkle-icon" />
+                <span>Recomendação Estimada para o seu Perfil</span>
+              </div>
+              <div className="preview-content-grid">
+                <div className="preview-item">
+                  <span className="preview-label">Regime Sugerido:</span>
+                  <strong className="preview-value">
+                    {segmento === 'servicos' || segmento === 'tech' || segmento === 'saude'
+                      ? 'Simples Nacional (com Fator R 6%)'
+                      : segmento === 'comercio'
+                      ? 'Simples Nacional Anexo I'
+                      : 'Simples Nacional / Lucro Presumido'}
+                  </strong>
+                </div>
+                <div className="preview-item">
+                  <span className="preview-label">Foco de Benefício:</span>
+                  <strong className="preview-value highlight-gold">
+                    {tipoEmpresa === 'abrir'
+                      ? 'Abertura Rápida com Alíquota Mínima'
+                      : tipoEmpresa === 'trocar'
+                      ? 'Migração Sem Custos de Transição'
+                      : tipoEmpresa === 'mei'
+                      ? 'Desenquadramento MEI para ME Seguro'
+                      : 'Otimização Fiscal e Redução de Impostos'}
+                  </strong>
+                </div>
+              </div>
+            </div>
+
             {/* Submission */}
             <div className="simulador-submit-area">
               <div className="simulador-summary">
@@ -189,7 +221,7 @@ export default function SimuladorProposta() {
                   <CheckCircle2 size={16} />
                   <span>Envio direto e sem compromisso para o WhatsApp</span>
                 </div>
-                <p>Ao clicar no botão, sua simulação será enviada formatada ao WhatsApp do contador para passar a proposta exata.</p>
+                <p>Ao clicar no botão, sua simulação será enviada formatada ao WhatsApp de Waldo Ferreira para validação imediata da proposta.</p>
               </div>
 
               <button type="submit" className="btn btn-whatsapp btn-full btn-lg">
@@ -205,3 +237,4 @@ export default function SimuladorProposta() {
     </section>
   );
 }
+
